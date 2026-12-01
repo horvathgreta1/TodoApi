@@ -67,12 +67,12 @@ public class TodoItemsController : ControllerBase
     // POST: api/TodoItem
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<TodoItem>> PostTodoItem(TodoItem todoitem)
+    public async Task<ActionResult<TodoItem>> PostTodoItem(TodoItem todoItem)
     {
-        _context.TodoItems.Add(todoitem);
+        _context.TodoItems.Add(todoItem);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetTodoItem", new { id = todoitem.Id }, todoitem);
+        return CreatedAtAction(nameof(GetTodoItem), new { id = todoItem.Id }, todoItem);
     }
 
     // DELETE: api/TodoItem/5
